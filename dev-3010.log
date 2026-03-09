@@ -1,0 +1,12 @@
+
+> acube-boutique@0.1.0 dev
+> next dev --port 3010
+
+   ▲ Next.js 15.5.12
+   - Local:        http://localhost:3010
+   - Network:      http://192.168.0.124:3010
+
+ ✓ Starting...
+ ✓ Ready in 4s
+ ○ Compiling /collections ...
+ ✓ Compiled /collections in 9.7s (660 modules)

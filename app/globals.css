@@ -51,4 +51,34 @@ a {
   .surface-card {
     @apply rounded-[2rem] border border-ink/10 bg-white/70 backdrop-blur-sm;
   }
+
+  .masonry-layout {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .masonry-item {
+    display: block;
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .masonry-layout {
+    display: block;
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .masonry-layout {
+    column-count: 3;
+  }
 }

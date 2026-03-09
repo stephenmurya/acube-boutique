@@ -101,41 +101,43 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-12">
-            <ProductCard
-              product={highlightProducts[0]}
-              className="sm:col-span-2 lg:col-span-7"
-              imageClassName="lg:min-h-[28rem]"
-            />
-            <ProductCard
-              product={highlightProducts[1]}
-              className="lg:col-span-5"
-              imageClassName="lg:min-h-[19rem]"
-              showStory={false}
-            />
-            <ProductCard
-              product={highlightProducts[2]}
-              className="lg:col-span-5"
-              imageClassName="lg:min-h-[19rem]"
-              showStory={false}
-            />
-            <div className="surface-card flex flex-col justify-between p-6 sm:col-span-2 lg:col-span-7 lg:min-h-[16rem]">
-              <div className="flex items-center gap-3 text-accent">
-                <Sparkles className="h-5 w-5" />
-                <p className="eyebrow !text-ink/55">Curated Perspective</p>
+          <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
+            <div className="grid gap-6">
+              <ProductCard
+                product={highlightProducts[0]}
+                imageClassName="lg:min-h-[30rem]"
+              />
+              <div className="surface-card flex flex-col justify-between p-6 lg:min-h-[16rem]">
+                <div className="flex items-center gap-3 text-accent">
+                  <Sparkles className="h-5 w-5" />
+                  <p className="eyebrow !text-ink/55">Curated Perspective</p>
+                </div>
+                <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                  <p className="max-w-2xl font-display text-3xl leading-none text-ink sm:text-4xl">
+                    Each rack is edited for real wardrobes, event dressing, and confident repeats.
+                  </p>
+                  <Link
+                    href="/collections"
+                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-accent"
+                  >
+                    Browse full collections
+                    <MoveRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
-              <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <p className="max-w-2xl font-display text-3xl leading-none text-ink sm:text-4xl">
-                  Each rack is edited for real wardrobes, event dressing, and confident repeats.
-                </p>
-                <Link
-                  href="/collections"
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-accent"
-                >
-                  Browse full collections
-                  <MoveRight className="h-4 w-4" />
-                </Link>
-              </div>
+            </div>
+
+            <div className="grid gap-6 lg:pt-10">
+              <ProductCard
+                product={highlightProducts[1]}
+                imageClassName="lg:min-h-[18rem]"
+                showStory={false}
+              />
+              <ProductCard
+                product={highlightProducts[2]}
+                imageClassName="lg:min-h-[21rem]"
+                showStory={false}
+              />
             </div>
           </div>
         </div>

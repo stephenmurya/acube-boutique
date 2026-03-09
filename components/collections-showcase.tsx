@@ -8,40 +8,31 @@ import { collectionFilters, products } from "@/data/products";
 
 const layoutClasses = [
   {
-    card: "lg:col-span-7",
-    image: "lg:min-h-[26rem]",
+    image: "md:min-h-[24rem] lg:min-h-[27rem]",
   },
   {
-    card: "lg:col-span-5",
-    image: "lg:min-h-[20rem]",
+    image: "md:min-h-[18rem] lg:min-h-[19rem]",
   },
   {
-    card: "lg:col-span-5",
-    image: "lg:min-h-[18rem]",
+    image: "md:min-h-[16rem] lg:min-h-[17rem]",
   },
   {
-    card: "lg:col-span-7",
-    image: "lg:min-h-[24rem]",
+    image: "md:min-h-[22rem] lg:min-h-[24rem]",
   },
   {
-    card: "lg:col-span-4",
-    image: "lg:min-h-[18rem]",
+    image: "md:min-h-[18rem] lg:min-h-[18rem]",
   },
   {
-    card: "lg:col-span-4",
-    image: "lg:min-h-[16rem]",
+    image: "md:min-h-[15rem] lg:min-h-[16rem]",
   },
   {
-    card: "lg:col-span-4",
-    image: "lg:min-h-[17rem]",
+    image: "md:min-h-[19rem] lg:min-h-[20rem]",
   },
   {
-    card: "lg:col-span-7",
-    image: "lg:min-h-[23rem]",
+    image: "md:min-h-[21rem] lg:min-h-[23rem]",
   },
   {
-    card: "lg:col-span-5",
-    image: "lg:min-h-[19rem]",
+    image: "md:min-h-[17rem] lg:min-h-[18rem]",
   },
 ];
 
@@ -72,7 +63,7 @@ export function CollectionsShowcase() {
             </div>
           </div>
 
-          <div className="mt-6 flex gap-3 overflow-x-auto pb-2 lg:grid lg:overflow-visible">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-1">
             {collectionFilters.map((filter) => {
               const isActive = filter === activeFilter;
 
@@ -82,7 +73,7 @@ export function CollectionsShowcase() {
                   type="button"
                   onClick={() => setActiveFilter(filter)}
                   className={[
-                    "rounded-full border px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.25em] transition-colors lg:w-full",
+                    "min-w-0 rounded-full border px-3 py-3 text-center text-[0.65rem] font-semibold uppercase tracking-[0.16em] transition-colors sm:px-4 sm:text-left sm:text-xs sm:tracking-[0.25em] lg:w-full",
                     isActive
                       ? "border-accent bg-accent text-white"
                       : "border-ink/10 bg-white text-ink/65 hover:border-ink/20 hover:text-ink",
@@ -106,17 +97,17 @@ export function CollectionsShowcase() {
         </div>
       </aside>
 
-      <div className="grid items-start gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12">
+      <div className="masonry-layout">
         {filteredProducts.map((product, index) => {
           const layout = layoutClasses[index % layoutClasses.length];
 
           return (
-          <ProductCard
-            key={product.id}
-            product={product}
-            className={layout.card}
-            imageClassName={layout.image}
-          />
+            <ProductCard
+              key={product.id}
+              product={product}
+              className="masonry-item"
+              imageClassName={layout.image}
+            />
           );
         })}
       </div>

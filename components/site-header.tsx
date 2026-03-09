@@ -37,22 +37,22 @@ export function SiteHeader() {
       <div className="page-shell pt-3 sm:pt-5">
         <div
           className={[
-            "rounded-full border px-4 py-3 transition-all duration-500 sm:px-6",
+            "max-w-full rounded-[1.75rem] border px-3 py-3 transition-all duration-500 sm:rounded-full sm:px-6",
             solidShell
               ? "border-white/10 bg-[#111111]/85 text-white shadow-soft backdrop-blur-xl"
               : "border-transparent bg-transparent text-white",
           ].join(" ")}
         >
-          <div className="flex items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-3">
+            <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
               <span className="rounded-full border border-current/20 p-2">
                 <Sparkles className="h-4 w-4" />
               </span>
-              <div>
-                <p className="font-display text-xl leading-none tracking-[0.08em]">
+              <div className="min-w-0">
+                <p className="truncate font-display text-lg leading-none tracking-[0.06em] sm:text-xl sm:tracking-[0.08em]">
                   ACube
                 </p>
-                <p className="text-[0.6rem] uppercase tracking-[0.35em] text-current/60">
+                <p className="truncate text-[0.55rem] uppercase tracking-[0.24em] text-current/60 sm:text-[0.6rem] sm:tracking-[0.35em]">
                   Boutique
                 </p>
               </div>
@@ -93,7 +93,7 @@ export function SiteHeader() {
               type="button"
               aria-label="Toggle navigation"
               onClick={() => setIsMenuOpen((open) => !open)}
-              className="inline-flex rounded-full border border-current/15 p-2 lg:hidden"
+              className="shrink-0 rounded-full border border-current/15 p-2 lg:hidden"
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -109,7 +109,7 @@ export function SiteHeader() {
                     key={link.href}
                     href={link.href}
                     className={[
-                      "rounded-2xl px-3 py-3 text-sm uppercase tracking-[0.25em] transition-colors",
+                      "rounded-2xl px-3 py-3 text-sm uppercase tracking-[0.2em] transition-colors sm:tracking-[0.25em]",
                       isActive
                         ? "bg-white/10 text-accent"
                         : "bg-white/5 text-white/80 hover:bg-white/10 hover:text-white",
@@ -121,7 +121,7 @@ export function SiteHeader() {
               })}
               <Link
                 href="/visit"
-                className="rounded-2xl bg-accent px-4 py-3 text-center text-sm font-semibold uppercase tracking-[0.25em] text-white"
+                className="rounded-2xl bg-accent px-4 py-3 text-center text-sm font-semibold uppercase tracking-[0.2em] text-white sm:tracking-[0.25em]"
               >
                 Visit Boutique
               </Link>
